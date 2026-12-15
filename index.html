@@ -134,6 +134,11 @@ body{background:radial-gradient(circle at 50% 38%,#3d302a,var(--bg) 78%)}
 .in::after{display:none}.ph img{filter:none}
 .stf__item{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .page{contain:strict}
+/* TURUNIN FOTO: makin besar angkanya makin turun (0% = tidak digeser) */
+.ph[data-i="0"]{--turun:7%}   /* foto cover */
+.ph[data-i="6"]{--turun:7%}   /* foto terakhir */
+.ph[data-i="0"],.ph[data-i="6"]{background:#111}
+.ph[data-i="0"] img,.ph[data-i="6"] img{object-position:center top;top:var(--turun)}
 </style>
 </head>
 <body>
@@ -267,7 +272,7 @@ $("rot").onclick = () => {
   const c = flip.getCurrentPageIndex(), buka = wide && c > 0 && c < pages.length-1;
   stack.style.left = stack.style.right = buka ? -W/2+"px" : "0px";
   stack.classList.toggle("spread", buka);
-  stack.querySelector(".kiri").textContent = buka ? "" : "YOU • Cheyshie";
+  stack.querySelector(".kiri").textContent = buka ? "" : "YOU • Ceyshie";
   $("rot").setAttribute("aria-pressed", mode);
   rx = mode ? 12 : 0; ry = mode ? 38 : 0; putar();
   $("no").textContent = mode ? "Drag to rotate" : flip.getCurrentPageIndex() === 0 ? "Cover" : flip.getCurrentPageIndex() === pages.length-1 ? "The end" : "Page " + (flip.getCurrentPageIndex()+1);
